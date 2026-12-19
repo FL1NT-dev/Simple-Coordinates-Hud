@@ -6,22 +6,20 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 
 import java.util.Locale;
 
-@EventBusSubscriber(
-        modid = SimpleCoordinatesHud.MODID,
-        bus = EventBusSubscriber.Bus.MOD,
-        value = Dist.CLIENT
-)
 public class HudRenderer {
 
     private static final int X_OFFSET = 10;
     private static final int Y_OFFSET = 10;
+
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener(HudRenderer::registerGuiLayers);
+    }
 
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {

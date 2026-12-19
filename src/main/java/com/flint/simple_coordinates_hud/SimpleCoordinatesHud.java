@@ -1,5 +1,6 @@
 package com.flint.simple_coordinates_hud;
 
+import com.flint.simple_coordinates_hud.client.HudRenderer;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,7 +40,7 @@ public class SimpleCoordinatesHud {
     public static final String MODID = "simple_coordinates_hud";
 
     public SimpleCoordinatesHud(IEventBus modEventBus, ModContainer modContainer) {
-
+        HudRenderer.register(modEventBus);
     }
 }
 
