@@ -43,6 +43,10 @@ public class HudRenderer {
             return;
         }
 
+        if (minecraft.options.hideGui || minecraft.getDebugOverlay().showDebugScreen()) {
+            return;
+        }
+
         String coordinates = String.format(
                 Locale.ROOT,
                 "XYZ: %.1f / %.1f / %.1f",
@@ -88,6 +92,6 @@ public class HudRenderer {
 //            case 3 -> "East (E)";
 //            default -> "Unknown";
 //        };
-//    }
+    }
 
 }
